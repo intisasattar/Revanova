@@ -1,0 +1,22 @@
+.index {
+  padding-bottom: var(--section-pad);
+}
+
+.viewer {
+  padding-block: var(--section-pad);
+  border-top: 1px solid var(--hairline);
+  overflow: hidden;
+}
+
+.viewerGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3rem;
+}
+
+@media (min-width: 1000px) {
+  .viewerGrid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+  }
+}

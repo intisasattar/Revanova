@@ -1,0 +1,457 @@
+/* ==========================================================================
+   Portal hero — sticky stage driven by scroll progress
+   ========================================================================== */
+
+.portal {
+  position: relative;
+  height: 320svh;
+  background: var(--bg);
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 320px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--bg);
+}
+
+/* ------------------------------------------------------------------ image */
+
+.imageWrap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  will-change: transform;
+  transform: scale(1.15);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--pos-wide, 50% 50%);
+  filter: grayscale(1);
+  user-select: none;
+}
+
+/* ------------------------------------------------------------------ doors */
+
+.panel {
+  position: absolute;
+  z-index: 2;
+  background: var(--bg);
+  will-change: transform;
+}
+
+.panelA {
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  border-right: 1px solid var(--line);
+}
+
+.panelB {
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 100%;
+  border-left: 1px solid var(--line);
+}
+
+.panelLabel {
+  position: absolute;
+  bottom: calc(var(--gutter) + 3.25rem);
+  color: var(--muted);
+}
+
+.panelA .panelLabel {
+  right: 0.875rem;
+}
+
+.panelB .panelLabel {
+  left: 0.875rem;
+}
+
+.seam {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  margin-left: -0.5px;
+  background: var(--line-strong);
+}
+
+/* ------------------------------------------------------------------- grid */
+
+.grid {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding-inline: var(--gutter);
+  pointer-events: none;
+}
+
+.grid span {
+  border-left: 1px solid var(--hairline);
+}
+
+.grid span:last-child {
+  border-right: 1px solid var(--hairline);
+}
+
+/* --------------------------------------------------------------- wordmark */
+
+.markLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  pointer-events: none;
+  font-size: inherit;
+}
+
+.mark {
+  display: flex;
+  align-items: center;
+  width: min(60vw, 1080px);
+  color: var(--ink);
+}
+
+.half {
+  display: block;
+  flex: none;
+  width: 47.69%;
+  will-change: transform;
+  transform-origin: 50% 50%;
+}
+
+.halfNova {
+  width: 49.68%;
+  margin-left: 2.63%;
+}
+
+.half svg {
+  width: 100%;
+  height: auto;
+}
+
+/* ------------------------------------------------------------------- dots */
+
+.dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  will-change: transform;
+}
+
+.readout {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: var(--tracking-mono);
+  color: var(--accent);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.readoutA {
+  left: 16px;
+}
+
+.readoutB {
+  right: 16px;
+}
+
+/* ------------------------------------------------------------------- meta */
+
+.meta {
+  position: absolute;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--steel);
+  white-space: nowrap;
+}
+
+.metaTL {
+  top: calc(var(--nav-h) + var(--gutter));
+  left: calc(var(--gutter) + 18px);
+  translate: 0 -50%;
+}
+
+.metaTR {
+  top: calc(var(--nav-h) + var(--gutter));
+  right: var(--gutter);
+  translate: 0 -50%;
+}
+
+.metaBL {
+  bottom: var(--gutter);
+  left: var(--gutter);
+  translate: 0 50%;
+}
+
+.metaBR {
+  bottom: var(--gutter);
+  right: calc(var(--gutter) + 18px);
+  translate: 0 50%;
+}
+
+.state {
+  color: var(--ink);
+  min-width: 9ch;
+}
+
+.hint {
+  color: var(--ink);
+}
+
+.track {
+  position: relative;
+  width: clamp(64px, 10vw, 140px);
+  height: 1px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.trackFill {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+/* ---------------------------------------------------------------- arrival */
+
+.arrival {
+  position: absolute;
+  z-index: 6;
+  left: var(--gutter);
+  bottom: calc(var(--gutter) + 2.75rem);
+  max-width: min(46rem, 60%);
+  opacity: 0;
+}
+
+.arrival:focus-within {
+  opacity: 1 !important;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--steel);
+  margin-bottom: 1rem;
+}
+
+.headline {
+  font-size: clamp(2.25rem, 0.8rem + 4.2vw, 5.75rem);
+  line-height: 0.92;
+}
+
+.enter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  margin-top: 1.25rem;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line-strong);
+  transition: color var(--dur-fast), border-color var(--dur-fast);
+}
+
+.enter:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* =================================================================
+   Vertical doors — tall/narrow screens (phones, portrait tablets)
+   ================================================================= */
+
+@media (max-aspect-ratio: 17/20) {
+  .portal {
+    height: 250svh;
+  }
+
+  .image {
+    object-position: var(--pos-tall, 50% 50%);
+  }
+
+  .panelA {
+    width: 100%;
+    height: 50%;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .panelB {
+    top: auto;
+    bottom: 0;
+    width: 100%;
+    height: 50%;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .panelA .panelLabel {
+    right: auto;
+    left: var(--gutter);
+    bottom: 0.75rem;
+  }
+
+  .panelB .panelLabel {
+    left: auto;
+    right: var(--gutter);
+    top: 0.75rem;
+    bottom: auto;
+  }
+
+  .seam {
+    top: 50%;
+    bottom: auto;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: 1px;
+    margin: -0.5px 0 0;
+  }
+
+  .mark {
+    width: min(84vw, 560px);
+  }
+
+  .arrival {
+    right: var(--gutter);
+    max-width: none;
+    bottom: calc(var(--gutter) + 2.5rem);
+  }
+
+  .headline {
+    font-size: clamp(1.9rem, 8.6vw, 3.5rem);
+  }
+
+  .metaTR .muted,
+  .panelLabel,
+  .readout {
+    display: none;
+  }
+}
+
+@media (max-height: 520px) and (min-aspect-ratio: 17/20) {
+  .headline {
+    font-size: clamp(1.5rem, 6vh, 2.5rem);
+  }
+
+  .eyebrow,
+  .panelLabel {
+    display: none;
+  }
+
+  .enter {
+    margin-top: 0.5rem;
+  }
+
+  .arrival {
+    bottom: calc(var(--gutter) + 1.75rem);
+  }
+}
+
+@media (max-width: 520px) {
+  .metaBR,
+  .metaLong {
+    display: none;
+  }
+}
+
+/* =================================================================
+   Reduced motion — the completed composition, no scroll choreography
+   ================================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .portal {
+    height: auto;
+  }
+
+  .stage {
+    position: relative;
+    height: 100svh;
+  }
+
+  .imageWrap {
+    transform: none;
+  }
+
+  .panel,
+  .seam {
+    display: none;
+  }
+
+  .markLayer {
+    align-items: center;
+    padding-inline: var(--gutter);
+    padding-bottom: 28vh;
+  }
+
+  .mark {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .half,
+  .halfNova {
+    width: 40%;
+    margin: 0;
+    transform: none;
+  }
+
+  .metaTL {
+    left: var(--gutter);
+  }
+
+  .metaBR {
+    right: var(--gutter);
+  }
+
+  .arrival {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-aspect-ratio: 17/20) {
+  .markLayer {
+    align-items: flex-start;
+    padding-top: calc(var(--nav-h) + var(--gutter) * 2 + 1.5rem);
+    padding-bottom: 0;
+  }
+
+  .mark {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .half,
+  .halfNova {
+    width: 100%;
+  }
+}

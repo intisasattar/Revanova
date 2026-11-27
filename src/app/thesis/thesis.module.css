@@ -1,0 +1,109 @@
+.constraints {
+  padding-block: var(--section-pad);
+  border-top: 1px solid var(--hairline);
+}
+
+.list {
+  margin-top: clamp(2.5rem, 2rem + 3vw, 5rem);
+  border-top: 1px solid var(--line);
+}
+
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem 1.5rem;
+  padding-block: clamp(1.25rem, 1rem + 1vw, 2rem);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.code {
+  color: var(--muted);
+  transition: color var(--dur-fast);
+}
+
+.item:hover .code {
+  color: var(--accent);
+}
+
+.rule {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.25rem, 0.5rem + 4.4vw, 5rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-tight);
+}
+
+.note {
+  color: var(--steel);
+}
+
+@media (min-width: 1000px) {
+  .item {
+    grid-template-columns: 7rem minmax(0, 1fr) 18rem;
+    column-gap: 1.5rem;
+    align-items: baseline;
+  }
+
+
+  .note {
+    grid-column: 3;
+    text-align: right;
+  }
+}
+
+.cta {
+  border-top: 1px solid var(--hairline);
+}
+
+.ctaLink {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-block: clamp(4rem, 3rem + 5vw, 8rem);
+}
+
+.ctaText {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.5rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-tight);
+  font-size: clamp(2rem, 0.6rem + 7.5vw, 9.5rem);
+  line-height: 0.9;
+}
+
+.ctaWords {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.ctaArrow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  flex: none;
+  width: clamp(48px, 6vw, 96px);
+  aspect-ratio: 1;
+  border: 1px solid var(--line-strong);
+  transition: background-color var(--dur-fast), color var(--dur-fast), transform var(--dur-med) var(--ease-out);
+}
+
+.ctaLink:hover .ctaWords {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.ctaArrow {
+  background: var(--ink);
+  color: var(--bg);
+  transform: rotate(-45deg);
+}
+
+.ctaLink:hover .muted {
+  color: var(--accent);
+}
